@@ -110,6 +110,11 @@
   margin-top: 3rem;
 }
 
+/* Full-width block beneath the two columns */
+.project-columns + .project-block {
+  margin-top: 3rem;
+}
+
 .project-block .page-lede {
   margin-bottom: 1rem;
 }
