@@ -96,9 +96,31 @@
           <h2>About</h2>
           <p class="page-lede">This project is done with the power of Three.js for graphics and React for the visualizer's user interface.</p>
           <p class="page-lede">Orbital data for the asteroids and comets comes from NASA JPL's Small-Body Database (SBDB) API and Horizons API.</p>
+          <p class="page-lede">The challenge for this project was to build, deploy and host a website containing a 3D simulation of space objects, while parsing and simulating real small-body asteroid data to place comets and asteroids. The same was done for the planets, parsing values from the Horizons API to simulate the orbital mechanics of our solar system's planets.</p>
+        </div>
+        <div class="project-block">
+          <h2>Architecture</h2>
+          <ul class="project-bullets">
+            <li>Clean Architecture layering: domain models and repositories, use cases (interactors) such as CreatePlanet, GetPlanets, GetAsteroids, GetComets and GetNearEarthAsteroids, then controllers, observers and presenters that hand view models to the scene.</li>
+            <li>A hand-rolled service container for dependency injection, a mediator between the interface adapters and use cases, and an object mapper with per-use-case mapping configurations.</li>
+            <li>API gateways for SBDB and Horizons with a URI provider, first routed through a proxy server with object pooling, later reworked into a client-side fetch client for deployment.</li>
+            <li>A game-loop style front end: a master SolarSystemVisualizer class owning scene setup, GameObjects with a Transform, and Planet and Asteroid managers driving each body per frame.</li>
+            <li>A React UI layered over the Three.js canvas, communicating through an event observer so UI state and scene state stay decoupled.</li>
+          </ul>
         </div>
         </div>
         <div>
+        <div class="project-block">
+          <h2>Key features</h2>
+          <ul class="project-bullets">
+            <li>Generic orbital motion calculations using mean motion, perihelion distance and heliocentric properties, applied to planets, asteroids and comets, with rotational periods and a global time-step modifier.</li>
+            <li>Filtering of small bodies into comets, near-Earth objects and potentially hazardous asteroids from SBDB queries.</li>
+            <li>Rendering: preloaded planet textures and material configurations, Saturn's ring geometry with custom UVs, FBX models for asteroids and comets, GLSL shaders with animated Voronoi noise and a Fresnel effect for the Sun, plus bloom post-processing.</li>
+            <li>Camera controller with orbit, zoom and interpolated focus on selected objects, raycast selection and a reset-to-centre view.</li>
+            <li>Hover markers and labels for celestial objects with occlusion checks kept under 5 ms, plus toggleable orbital paths.</li>
+            <li>UI: loading screen with progress bar, time controls, options menu with a light intensity slider, full-screen and menu-hiding toggles.</li>
+          </ul>
+        </div>
         <div class="project-block">
           <h2>Data sources</h2>
           <ul class="project-list">
