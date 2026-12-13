@@ -271,6 +271,14 @@ body.page-dark {
   .btn-arcade:hover, .btn-arcade:focus { transform: none; }
 }
 
+/* X (formerly Twitter) logo: Font Awesome 5 has no X icon, so it's an inline SVG */
+.icon-x {
+  display: inline-block;
+  width: .9em;
+  height: .9em;
+  vertical-align: -.1em;
+}
+
 /* ---------------------------------------------------------------
    Image viewer (js/image-viewer.js): click an image to inspect it
    --------------------------------------------------------------- */
