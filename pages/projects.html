@@ -51,7 +51,6 @@
   <!-- Projects -->
   <section class="page-section page-intro fader" id="projects">
     <div class="container">
-      <p class="page-kicker">// Level select</p>
       <h1 class="page-title">All <span>Projects</span></h1>
       <p class="page-lede">Games, 3D, mobile apps, tools and web projects, newest first.</p>
 
@@ -61,7 +60,7 @@
         <button type="button" class="btn-arcade" data-filter="mobile" aria-pressed="false">Mobile</button>
         <button type="button" class="btn-arcade" data-filter="tools" aria-pressed="false">Tools</button>
         <button type="button" class="btn-arcade" data-filter="web" aria-pressed="false">Web</button>
-        <p class="world-count" aria-live="polite"><span id="project-count">13</span> Levels</p>
+        <p class="world-count" aria-live="polite"><span id="project-count">13</span> <span id="project-count-label">Projects</span></p>
       </div>
 
       <div class="level-grid" id="project-grid">
@@ -314,6 +313,7 @@
       var buttons = document.querySelectorAll('[data-filter]');
       var cards = document.querySelectorAll('#project-grid .level-card');
       var count = document.getElementById('project-count');
+      var countLabel = document.getElementById('project-count-label');
       var empty = document.getElementById('project-empty');
 
       function applyFilter(filter) {
@@ -329,6 +329,7 @@
           button.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
         count.textContent = (shown < 10 ? '0' : '') + shown;
+        countLabel.textContent = shown === 1 ? 'Project' : 'Projects';
         empty.hidden = shown !== 0;
       }
 
