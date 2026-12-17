@@ -1,0 +1,508 @@
+/* Shared tokens + navigation for the redesigned pages (home, about) */
+
+:root {
+  --site-red: #D8312A;
+  --site-ink: #120F0F;
+  --site-ink-raised: #1C1717;
+  --site-paper: #F5EEE9;
+  --site-display: 'Archivo Black', 'Arial Black', sans-serif;
+  --site-mono: 'Space Mono', 'Courier New', monospace;
+  --site-nav-height: 66px;
+}
+
+/* Navigation: red bar with ink text by default; .site-nav--dark inverts it */
+.site-nav {
+  --nav-bg: var(--site-red);
+  --nav-fg: var(--site-ink);
+  --nav-hover-bg: var(--site-ink);
+  --nav-hover-fg: var(--site-paper);
+  --nav-border: var(--site-ink);
+
+  background-color: var(--nav-bg);
+  padding: .5rem 1rem;
+  border-bottom: 2px solid var(--nav-border);
+}
+
+.site-nav--dark {
+  --nav-bg: var(--site-ink);
+  --nav-fg: var(--site-paper);
+  --nav-hover-bg: var(--site-red);
+  --nav-hover-fg: var(--site-ink);
+  --nav-border: var(--site-red);
+}
+
+.site-nav .container {
+  position: relative;
+}
+
+.site-nav .navbar-brand,
+.site-nav .navbar-brand:hover,
+.site-nav .navbar-brand:focus {
+  font-family: var(--site-display);
+  font-size: 1.35rem;
+  letter-spacing: .02em;
+  color: var(--nav-fg);
+}
+
+.site-nav .nav-link {
+  font-family: var(--site-mono);
+  font-weight: 700;
+  font-size: .85rem;
+  letter-spacing: .08em;
+  color: var(--nav-fg);
+  background-color: transparent;
+  border-radius: 0 !important;
+  transition: color .3s ease, background-color .3s ease;
+}
+
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus,
+.site-nav .nav-link.active {
+  color: var(--nav-hover-fg);
+  background-color: var(--nav-hover-bg);
+}
+
+.site-nav .navbar-toggler,
+.site-nav button.navbar-toggler:hover,
+.site-nav button.navbar-toggler:focus {
+  background-color: var(--nav-hover-bg) !important;
+  color: var(--nav-hover-fg) !important;
+  border-radius: 0 !important;
+  font-family: var(--site-mono);
+  font-size: .85rem;
+}
+
+@media (min-width: 992px) {
+  /* Centre the links independently of the brand width */
+  .site-nav .navbar-nav {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 991.98px) {
+  .site-nav .navbar-collapse {
+    padding-top: .5rem;
+  }
+
+  .site-nav .nav-link {
+    padding-left: .75rem !important;
+    padding-right: .75rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav .nav-link { transition: none; }
+}
+
+/* ---------------------------------------------------------------
+   Dark inner pages (about, game projects): ink ground, paper text,
+   red used only as a highlight — the inverse of the landing page.
+   --------------------------------------------------------------- */
+
+body.page-dark {
+  background-color: var(--site-ink);
+  color: var(--site-paper);
+}
+
+.page-section {
+  position: relative;
+  padding: 5rem 0;
+}
+
+/* Faint CRT scanlines, as on the landing page */
+.page-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0, rgba(255, 255, 255, .025) 1px, transparent 1px, transparent 4px);
+  pointer-events: none;
+}
+
+.page-section .container {
+  position: relative;
+}
+
+.page-intro {
+  padding-top: calc(var(--site-nav-height) + 4rem);
+}
+
+.page-section--raised {
+  background-color: var(--site-ink-raised);
+  border-top: 2px solid var(--site-red);
+}
+
+.page-kicker {
+  margin: 0 0 1rem;
+  font-family: var(--site-mono);
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--site-red);
+}
+
+.page-title {
+  margin: 0 0 2rem;
+  font-family: var(--site-display);
+  font-size: clamp(2.75rem, 7vw, 6rem);
+  line-height: .9;
+  text-transform: uppercase;
+  color: var(--site-paper);
+}
+
+.page-title span {
+  color: var(--site-red);
+}
+
+.page-title--section {
+  margin-bottom: 3rem;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+}
+
+.page-lede {
+  max-width: 38rem;
+  font-family: CircularStd-Book, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(245, 238, 233, .85);
+}
+
+/* Buttons: same look and selection state as the project cards —
+   subtle frame at rest, lift up-left with a hard red shadow when selected */
+.btn-arcade {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .8rem 1.25rem;
+  border: 2px solid rgba(245, 238, 233, .15);
+  background-color: var(--site-ink-raised);
+  color: var(--site-paper);
+  font-family: var(--site-mono);
+  font-weight: 700;
+  font-size: .9rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+
+.btn-arcade:hover,
+.btn-arcade:focus {
+  color: var(--site-paper);
+  text-decoration: none;
+  border-color: var(--site-red);
+  transform: translate(-4px, -4px);
+  box-shadow: 8px 8px 0 var(--site-red);
+}
+
+.btn-arcade:active {
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-arcade:focus-visible {
+  outline: 3px solid var(--site-paper);
+  outline-offset: 4px;
+}
+
+/* Primary / selected: red fill; its lifted shadow is paper so it stays visible */
+.btn-arcade--primary,
+.btn-arcade--primary:hover,
+.btn-arcade--primary:focus {
+  border-color: var(--site-red);
+  background-color: var(--site-red);
+  color: var(--site-ink);
+}
+
+.btn-arcade--primary:hover,
+.btn-arcade--primary:focus {
+  box-shadow: 8px 8px 0 var(--site-paper);
+}
+
+/* Footer */
+.site-footer {
+  padding: 3rem 0;
+  border-top: 2px solid var(--site-red);
+  background-color: var(--site-ink);
+  text-align: center;
+}
+
+.site-social {
+  display: flex;
+  justify-content: center;
+  gap: .75rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.site-social a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--site-paper);
+  color: var(--site-paper);
+  font-size: 1.1rem;
+  transition: color .3s ease, background-color .3s ease, border-color .3s ease;
+}
+
+.site-social a:hover,
+.site-social a:focus {
+  border-color: var(--site-red);
+  background-color: var(--site-red);
+  color: var(--site-ink);
+  text-decoration: none;
+}
+
+.site-footer small {
+  font-family: var(--site-mono);
+  font-size: .75rem;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  color: rgba(245, 238, 233, .5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-arcade, .site-social a { transition: none; }
+  .btn-arcade:hover, .btn-arcade:focus { transform: none; }
+}
+
+/* X (formerly Twitter) logo: Font Awesome 5 has no X icon, so it's an inline SVG */
+.icon-x {
+  display: inline-block;
+  width: .9em;
+  height: .9em;
+  vertical-align: -.1em;
+}
+
+/* ---------------------------------------------------------------
+   Image viewer (js/image-viewer.js): click an image to inspect it
+   --------------------------------------------------------------- */
+
+.is-zoomable {
+  cursor: zoom-in;
+}
+
+img.is-zoomable:focus-visible {
+  outline: 3px solid var(--site-red);
+  outline-offset: 4px;
+}
+
+html.image-viewer-open {
+  overflow: hidden;
+}
+
+.image-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: rgba(18, 15, 15, .96);
+  color: var(--site-paper);
+}
+
+.image-viewer:not([open]) {
+  display: none;
+}
+
+.image-viewer[open] {
+  display: flex;
+  flex-direction: column;
+  animation: image-viewer-in .2s ease-out;
+}
+
+.image-viewer::backdrop {
+  background-color: rgba(18, 15, 15, .96);
+}
+
+/* Faint CRT scanlines, as on the pages behind it */
+.image-viewer::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .025) 0, rgba(255, 255, 255, .025) 1px, transparent 1px, transparent 4px);
+  pointer-events: none;
+}
+
+.image-viewer-bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  border-bottom: 2px solid var(--site-red);
+  font-family: var(--site-mono);
+  font-size: .8rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.image-viewer-count {
+  color: var(--site-red);
+}
+
+.image-viewer-stage {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+  margin: 0;
+  padding: 2rem 5.5rem;
+}
+
+.image-viewer-frame {
+  position: relative;
+  display: flex;
+  min-height: 0;
+  max-width: 100%;
+}
+
+.image-viewer-frame img {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100vh - 13rem);
+  object-fit: contain;
+  border: 3px solid var(--site-paper);
+}
+
+.image-viewer-frame .hud-corner {
+  position: absolute;
+  width: 28px;
+  height: 28px;
+  border: 0 solid var(--site-red);
+}
+
+.image-viewer-frame .hud-corner.tl { top: -12px; left: -12px; border-top-width: 4px; border-left-width: 4px; }
+.image-viewer-frame .hud-corner.tr { top: -12px; right: -12px; border-top-width: 4px; border-right-width: 4px; }
+.image-viewer-frame .hud-corner.bl { bottom: -12px; left: -12px; border-bottom-width: 4px; border-left-width: 4px; }
+.image-viewer-frame .hud-corner.br { bottom: -12px; right: -12px; border-bottom-width: 4px; border-right-width: 4px; }
+
+.image-viewer-caption {
+  max-width: 48rem;
+  margin-top: 1.5rem;
+  font-family: var(--site-mono);
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .06em;
+  text-align: center;
+  text-transform: uppercase;
+  color: rgba(245, 238, 233, .65);
+}
+
+.image-viewer-caption strong {
+  display: block;
+  color: var(--site-paper);
+}
+
+.image-viewer-caption:empty {
+  display: none;
+}
+
+/* Close + prev/next share the card/button selection style */
+.image-viewer-close,
+.image-viewer-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  border: 2px solid rgba(245, 238, 233, .15);
+  border-radius: 0;
+  background-color: var(--site-ink-raised);
+  color: var(--site-paper);
+  font-family: var(--site-mono);
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform .15s ease, box-shadow .15s ease, border-color .15s ease;
+}
+
+.image-viewer-close {
+  padding: .5rem .9rem;
+  font-size: .8rem;
+}
+
+.image-viewer-nav {
+  position: absolute;
+  top: 50%;
+  z-index: 1;
+  width: 52px;
+  height: 52px;
+  margin-top: 1.5rem;
+  font-size: 1.1rem;
+}
+
+.image-viewer-prev { left: 1.25rem; }
+.image-viewer-next { right: 1.25rem; }
+
+.image-viewer.is-single .image-viewer-nav {
+  display: none;
+}
+
+.image-viewer-close:hover,
+.image-viewer-close:focus,
+.image-viewer-nav:hover,
+.image-viewer-nav:focus {
+  outline: none;
+  border-color: var(--site-red);
+  transform: translate(-4px, -4px);
+  box-shadow: 8px 8px 0 var(--site-red);
+}
+
+.image-viewer-close:focus-visible,
+.image-viewer-nav:focus-visible {
+  outline: 3px solid var(--site-paper);
+  outline-offset: 4px;
+}
+
+.image-viewer-close:active,
+.image-viewer-nav:active {
+  transform: none;
+  box-shadow: none;
+}
+
+@keyframes image-viewer-in {
+  from { opacity: 0; }
+}
+
+@media (max-width: 767.98px) {
+  .image-viewer-stage {
+    padding: 1.5rem 1rem 6rem;
+  }
+
+  .image-viewer-frame img {
+    max-height: calc(100vh - 16rem);
+  }
+
+  /* Arrows drop below the image on small screens */
+  .image-viewer-nav {
+    top: auto;
+    bottom: 1.5rem;
+    margin-top: 0;
+  }
+
+  .image-viewer-prev { left: calc(50% - 64px); }
+  .image-viewer-next { right: calc(50% - 64px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .image-viewer[open] { animation: none; }
+  .image-viewer-close, .image-viewer-nav { transition: none; }
+  .image-viewer-close:hover, .image-viewer-close:focus,
+  .image-viewer-nav:hover, .image-viewer-nav:focus { transform: none; }
+}
